@@ -1,0 +1,58 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('kosts', function (Blueprint $table) {
+
+            $table->id();
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
+
+            $table->string('nama_kost');
+
+            $table->text('alamat');
+
+            $table->text('deskripsi')->nullable();
+
+            $table->integer('harga');
+
+            $table->integer('total_kamar');
+
+            $table->integer('kamar_terisi')->default(0);
+
+            $table->enum('jenis_kost', [
+                'putra',
+                'putri',
+                'campur'
+            ]);
+
+            $table->string('thumbnail')->nullable();
+
+            $table->enum('status', [
+                'aktif',
+                'nonaktif'
+            ])->default('aktif');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('kosts');
+    }
+};
